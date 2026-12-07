@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Mengenal Pola Bangun Datar - Kelas 1 SD</title>
+  <!-- Google Fonts ramah anak -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-page: #E0F7FA;
+      --card-bg: #FFFFFF;
+      --primary: #FF7043;
+      --primary-dark: #E64A19;
+      --secondary: #29B6F6;
+      --secondary-dark: #0288D1;
+      --success: #4CAF50;
+      --warning: #FFB300;
+      --text-dark: #263238;
+      --text-muted: #546E7A;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #E0F7FA 0%, #FFF9C4 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    h1, h2, h3, h4, button {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header Bar */
+    #top-bar {
+      background: #FFFFFF;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .student-badge {
+      background: #E1F5FE;
+      color: #0277BD;
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .app-container {
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
+
+    .screen {
+      display: none;
+      animation: fadeIn 0.35s ease;
+    }
+
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow);
+      border: 4px solid #FFF;
+    }
+
+    /* Halaman Pembuka */
+    .welcome-card {
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .hero-shapes {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .shape-float {
+      width: 52px;
+      height: 52px;
+      animation: bounce 2s infinite ease-in-out;
+    }
+    .circle-red { background: #EF5350; border-radius: 50%; }
+    .square-blue { background: #42A5F5; border-radius: 8px; animation-delay: 0.2s; }
+    .triangle-yellow {
+      width: 0; height: 0;
+      border-left: 28px solid transparent;
+      border-right: 28px solid transparent;
+      border-bottom: 50px solid #FFCA28;
+      animation-delay: 0.4s;
+    }
+    .rect-green { width: 74px; height: 48px; background: #66BB6A; border-radius: 8px; animation-delay: 0.6s; }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .badge-cp {
+      display: inline-block;
+      background: #FFF3E0;
+      color: #E65100;
+      padding: 6px 16px;
+      border-radius: 50px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .main-title {
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      color: #D84315;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .login-box {
+      max-width: 440px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .input-group input,
+    .input-group select {
+      width: 100%;
+      padding: 16px;
+      font-size: 1.15rem;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      border: 3px solid #B0BEC5;
+      border-radius: var(--radius-md);
+      outline: none;
+      transition: border-color 0.2s;
+      background: #FFFFFF;
+    }
+
+    .input-group input:focus,
+    .input-group select:focus {
+      border-color: var(--secondary);
+    }
+
+    /* Tombol Ramah Anak */
+    button {
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 1.3rem;
+      background: var(--primary);
+      color: white;
+      border-radius: var(--radius-md);
+      box-shadow: 0 6px 0 var(--primary-dark);
+    }
+
+    .btn-secondary {
+      padding: 16px 22px;
+      font-size: 1.15rem;
+      background: #ECEFF1;
+      color: var(--text-dark);
+      border-radius: var(--radius-md);
+      box-shadow: 0 5px 0 #CFD8DC;
+    }
+
+    .btn-small {
+      padding: 10px 16px;
+      font-size: 1rem;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .btn-home { background: #FFF8E1; color: #F57F17; border: 2px solid #FFE082; }
+    .btn-reset { background: #E0F2F1; color: #00695C; margin-top: 14px; }
+    .btn-warning { background: #FFECB3; color: #E65100; margin-top: 10px; }
+
+    /* Menu Utama */
+    .section-title {
+      text-align: center;
+      font-size: 1.8rem;
+      color: #0277BD;
+      margin-bottom: 8px;
+    }
+
+    .instruction-text {
+      text-align: center;
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .menu-card {
+      padding: 24px 20px;
+      border-radius: var(--radius-lg);
+      text-align: center;
+      color: var(--text-dark);
+      box-shadow: 0 6px 0 rgba(0,0,0,0.12);
+    }
+
+    .menu-icon { font-size: 2.8rem; margin-bottom: 10px; }
+    .menu-card h3 { font-size: 1.4rem; margin-bottom: 6px; }
+    .menu-card p { font-size: 1.05rem; font-weight: 600; opacity: 0.85; }
+
+    .bg-sky { background: #B3E5FC; }
+    .bg-mint { background: #C8E6C9; }
+    .bg-sun { background: #FFF59D; }
+    .bg-coral { background: #FFCCBC; }
+
+    /* Materi */
+    .materi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .materi-item {
+      background: #FAFAFA;
+      border-radius: var(--radius-md);
+      padding: 20px;
+      border: 4px solid #DDD;
+      text-align: center;
+    }
+
+    .border-red { border-color: #EF5350; }
+    .border-blue { border-color: #42A5F5; }
+    .border-yellow { border-color: #FFCA28; }
+    .border-green { border-color: #66BB6A; }
+
+    .shape-preview {
+      height: 110px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 10px;
+    }
+
+    .materi-item h3 { font-size: 1.5rem; margin-bottom: 10px; }
+
+    .ciri-list {
+      list-style: none;
+      text-align: left;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .contoh-benda {
+      background: #FFF;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1rem;
+      border: 2px dashed #CFD8DC;
+    }
+
+    /* Mengenal Pola */
+    .tip-box {
+      background: #FFF9C4;
+      border-left: 6px solid #FBC02D;
+      padding: 16px;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .pola-examples {
+      display: grid;
+      gap: 16px;
+    }
+
+    .pola-card {
+      background: #F5F7FA;
+      padding: 18px;
+      border-radius: var(--radius-md);
+      border: 2px solid #E1E8ED;
+    }
+
+    .pola-card h4 { font-size: 1.25rem; color: #00695C; margin-bottom: 4px; }
+
+    .pattern-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 14px 0;
+      padding: 12px;
+      background: white;
+      border-radius: 14px;
+    }
+
+    .pola-explain {
+      display: block;
+      font-size: 1.05rem;
+      color: #37474F;
+    }
+
+    /* Permainan Interaktif */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    @media (min-width: 650px) {
+      .game-tabs { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .tab-btn {
+      padding: 14px 10px;
+      font-size: 1rem;
+      background: #ECEFF1;
+      border-radius: 12px;
+      color: var(--text-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--secondary);
+      color: white;
+      box-shadow: 0 4px 0 var(--secondary-dark);
+    }
+
+    .game-panel {
+      display: none;
+      text-align: center;
+      padding: 16px;
+      background: #F8FBFD;
+      border-radius: var(--radius-md);
+      border: 2px solid #E1F5FE;
+    }
+
+    .game-panel.active { display: block; }
+
+    .game-prompt {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .big-shape-box {
+      height: 140px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .btn-options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+    }
+
+    .choice-btn {
+      padding: 18px;
+      font-size: 1.2rem;
+      background: white;
+      border: 3px solid #90CAF9;
+      border-radius: 14px;
+      color: var(--text-dark);
+    }
+
+    .choice-btn:hover { background: #E3F2FD; }
+
+    .shape-options-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .shape-btn {
+      width: 96px;
+      height: 96px;
+      background: white;
+      border: 3px solid #B0BEC5;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 0 #CFD8DC;
+    }
+
+    .question-mark-slot {
+      width: 68px;
+      height: 68px;
+      border: 4px dashed #FF7043;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 2rem;
+      color: #FF7043;
+      background: #FFF3E0;
+    }
+
+    /* Game 3 Slots */
+    .target-sequence-box {
+      background: #E8F5E9;
+      padding: 12px;
+      border-radius: 12px;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #2E7D32;
+      margin-bottom: 14px;
+    }
+
+    .slots-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .order-slot {
+      width: 78px;
+      height: 78px;
+      border: 3px dashed #78909C;
+      border-radius: 14px;
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #90A4AE;
+    }
+
+    /* Game 4 Drag & Drop */
+    .dnd-source-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .dnd-item {
+      width: 90px;
+      height: 90px;
+      background: white;
+      border: 3px solid #42A5F5;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    .dnd-item.selected {
+      border-color: #FF7043;
+      background: #FFF3E0;
+      transform: scale(1.08);
+    }
+
+    .dnd-item.matched {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .dnd-target-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .drop-zone {
+      min-height: 110px;
+      border: 3px dashed #78909C;
+      border-radius: 16px;
+      background: white;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .drop-zone.done {
+      border: 3px solid #4CAF50;
+      background: #E8F5E9;
+    }
+
+    /* Feedback Banner */
+    .feedback-banner {
+      padding: 14px 18px;
+      border-radius: 14px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      text-align: center;
+      margin-bottom: 16px;
+      animation: popIn 0.3s ease;
+    }
+
+    .feedback-correct {
+      background: #C8E6C9;
+      color: #1B5E20;
+      border: 3px solid #4CAF50;
+    }
+
+    .feedback-wrong {
+      background: #FFCDD2;
+      color: #B71C1C;
+      border: 3px solid #EF5350;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.85); }
+      70% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Latihan Soal */
+    .quiz-header { margin-bottom: 20px; }
+    #quiz-progress-text { font-weight: 800; font-size: 1.1rem; color: #0277BD; }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #ECEFF1;
+      border-radius: 50px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 10%;
+      background: #4CAF50;
+      transition: width 0.3s ease;
+    }
+
+    .quiz-question {
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .quiz-visual-area {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      background: #F5F7FA;
+      padding: 18px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .quiz-options-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .quiz-opt-btn {
+      padding: 18px 20px;
+      font-size: 1.25rem;
+      text-align: left;
+      background: white;
+      border: 3px solid #B0BEC5;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .quiz-opt-btn:hover {
+      border-color: var(--secondary);
+      background: #E1F5FE;
+    }
+
+    /* Halaman Hasil */
+    .result-card { text-align: center; }
+    .trophy-icon { font-size: 4rem; margin-bottom: 6px; }
+    .result-name { font-size: 1.3rem; font-weight: 800; color: var(--text-muted); margin-bottom: 18px; }
+
+    .score-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: #FFF8E1;
+      border: 8px solid #FFB300;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .score-label { font-size: 0.85rem; font-weight: 800; color: #F57F17; }
+    .score-number { font-family: 'Fredoka', sans-serif; font-size: 3.2rem; color: #E65100; line-height: 1; }
+
+    .category-badge {
+      display: inline-block;
+      padding: 10px 26px;
+      border-radius: 50px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      background: #C8E6C9;
+      color: #1B5E20;
+      margin-bottom: 12px;
+    }
+
+    .motivation-text {
+      font-size: 1.2rem;
+      max-width: 520px;
+      margin: 0 auto 22px;
+      line-height: 1.5;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      max-width: 400px;
+      margin: 0 auto 20px;
+    }
+
+    .stat-box {
+      padding: 16px;
+      border-radius: 16px;
+      font-size: 1.05rem;
+    }
+
+    .stat-box strong { display: block; font-size: 2rem; font-family: 'Fredoka', sans-serif; }
+    .stat-correct { background: #E8F5E9; color: #2E7D32; }
+    .stat-wrong { background: #FFEBEE; color: #C62828; }
+
+    .sync-box {
+      background: #E3F2FD;
+      color: #0D47A1;
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .nav-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .nav-footer button {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .center-buttons { justify-content: center; }
+  </style>
+</head>
+<body>
+
+  <!-- BAR ATAS (Muncul setelah login) -->
+  <header id="top-bar" class="hidden">
+    <div class="student-badge">
+      <span id="display-student-info">Halo, Siswa! (Kelas 1)</span>
+    </div>
+    <button class="btn-small btn-home" onclick="showScreen('menu-screen')">🏠 Menu Utama</button>
+  </header>
+
+  <main class="app-container">
+
+    <!-- 1. HALAMAN PEMBUKA -->
+    <section id="welcome-screen" class="screen active">
+      <div class="card welcome-card">
+        <div class="hero-shapes">
+          <div class="shape-float circle-red"></div>
+          <div class="shape-float square-blue"></div>
+          <div class="shape-float triangle-yellow"></div>
+          <div class="shape-float rect-green"></div>
+        </div>
+        <span class="badge-cp">Matematika Kelas 1 SD</span>
+        <h1 class="main-title">PETUALANGAN MENGENAL POLA BANGUN DATAR</h1>
+        <p class="subtitle">Ayo belajar sambil bermain mengenal bentuk dan pola di sekitar kita!</p>
+
+        <form id="login-form" class="login-box">
+          <div class="input-group">
+            <label for="student-name">Siapa namamu?</label>
+            <input type="text" id="student-name" placeholder="Ketik nama lengkapmu di sini..." required autocomplete="off" />
+          </div>
+          <div class="input-group">
+            <label for="student-class">Kelas berapa?</label>
+            <select id="student-class">
+              <option value="1A">Kelas 1A</option>
+              <option value="1B">Kelas 1B</option>
+              <option value="1C">Kelas 1C</option>
+              <option value="1">Kelas 1</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-primary">🚀 MULAI BELAJAR</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- MENU UTAMA -->
+    <section id="menu-screen" class="screen">
+      <div class="card">
+        <h2 class="section-title">Pilih Petualanganmu!</h2>
+        <p class="instruction-text">Ketuk salah satu kotak di bawah ini untuk mulai:</p>
+
+        <div class="menu-grid">
+          <button class="menu-card bg-sky" onclick="showScreen('materi-screen')">
+            <div class="menu-icon">📐</div>
+            <h3>1. Mengenal Bangun Datar</h3>
+            <p>Belajar 4 bentuk dasar & contoh bendanya</p>
+          </button>
+
+          <button class="menu-card bg-mint" onclick="showScreen('pola-screen')">
+            <div class="menu-icon">🔄</div>
+            <h3>2. Mengenal Pola</h3>
+            <p>Cara mudah menebak urutan gambar</p>
+          </button>
+
+          <button class="menu-card bg-sun" onclick="initGames(); showScreen('game-screen')">
+            <div class="menu-icon">🎮</div>
+            <h3>3. Permainan Seru</h3>
+            <p>Main tebak bentuk, susun, dan pasang pola</p>
+          </button>
+
+          <button class="menu-card bg-coral" onclick="startQuiz(); showScreen('quiz-screen')">
+            <div class="menu-icon">⭐</div>
+            <h3>4. Latihan Soal</h3>
+            <p>Kerjakan 10 soal & dapatkan nilaimu!</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU MATERI -->
+    <section id="materi-screen" class="screen">
+      <div class="card">
+        <h2 class="section-title">Mengenal 4 Bangun Datar</h2>
+        <p class="instruction-text">Ayo perhatikan bentuk, ciri-ciri, dan benda di sekitarmu!</p>
+
+        <div class="materi-grid">
+          <div class="materi-item border-red">
+            <div class="shape-preview" id="svg-lingkaran"></div>
+            <h3>Lingkaran</h3>
+            <ul class="ciri-list">
+              <li>✅ Bentuknya bulat penuh.</li>
+              <li>✅ Tidak punya sudut (pojok).</li>
+              <li>✅ Memiliki 1 sisi melengkung.</li>
+            </ul>
+            <div class="contoh-benda">
+              <strong>Contoh Benda:</strong><br>
+              🕒 Jam dinding, 🪙 Uang koin, 🛞 Roda sepeda
+            </div>
+          </div>
+
+          <div class="materi-item border-blue">
+            <div class="shape-preview" id="svg-persegi"></div>
+            <h3>Persegi</h3>
+            <ul class="ciri-list">
+              <li>✅ Memiliki 4 sisi sama panjang.</li>
+              <li>✅ Memiliki 4 sudut (pojok).</li>
+              <li>✅ Bentuknya kotak sama rata.</li>
+            </ul>
+            <div class="contoh-benda">
+              <strong>Contoh Benda:</strong><br>
+              🪟 Jendela kotak, ♟️ Papan catur, 🍞 Roti tawar
+            </div>
+          </div>
+
+          <div class="materi-item border-yellow">
+            <div class="shape-preview" id="svg-segitiga"></div>
+            <h3>Segitiga</h3>
+            <ul class="ciri-list">
+              <li>✅ Memiliki 3 sisi lurus.</li>
+              <li>✅ Memiliki 3 sudut yang lancip.</li>
+              <li>✅ Seperti atap rumah.</li>
+            </ul>
+            <div class="contoh-benda">
+              <strong>Contoh Benda:</strong><br>
+              🍕 Potongan pizza, ⚠️ Rambu lalu lintas, ⛺ Tenda
+            </div>
+          </div>
+
+          <div class="materi-item border-green">
+            <div class="shape-preview" id="svg-persegipanjang"></div>
+            <h3>Persegi Panjang</h3>
+            <ul class="ciri-list">
+              <li>✅ Memiliki 4 sisi dan 4 sudut.</li>
+              <li>✅ 2 sisi panjang, 2 sisi pendek.</li>
+              <li>✅ Bentuknya kotak memanjang.</li>
+            </ul>
+            <div class="contoh-benda">
+              <strong>Contoh Benda:</strong><br>
+              🚪 Pintu rumah, 📘 Buku tulis, 📋 Papan tulis
+            </div>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali</button>
+          <button class="btn-primary" onclick="showScreen('pola-screen')">Lanjut Belajar Pola ➡</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. MENU MENGENAL POLA -->
+    <section id="pola-screen" class="screen">
+      <div class="card">
+        <h2 class="section-title">Ayo Mengenal Pola!</h2>
+        <div class="tip-box">
+          💡 <strong>Cara Menemukan Pola:</strong><br>
+          Pola adalah susunan bentuk atau warna yang <strong>diulang-ulang secara teratur</strong>. Lihat gambar dari kiri ke kanan, lalu temukan bagian yang berulang!
+        </div>
+
+        <div class="pola-examples">
+          <div class="pola-card">
+            <h4>Pola 1: Dua Bentuk Bergantian</h4>
+            <p>Lingkaran – Persegi – Lingkaran – Persegi – ...</p>
+            <div class="pattern-row" id="demo-pola-1"></div>
+            <span class="pola-explain">Setelah Persegi, pasti kembali ke <strong>Lingkaran</strong>!</span>
+          </div>
+
+          <div class="pola-card">
+            <h4>Pola 2: Segitiga dan Lingkaran</h4>
+            <p>Segitiga – Lingkaran – Segitiga – Lingkaran – ...</p>
+            <div class="pattern-row" id="demo-pola-2"></div>
+            <span class="pola-explain">Urutannya berulang terus: Segitiga lalu <strong>Lingkaran</strong>!</span>
+          </div>
+
+          <div class="pola-card">
+            <h4>Pola 3: Pola Dua-Satu</h4>
+            <p>Persegi – Persegi – Lingkaran – Persegi – Persegi – ...</p>
+            <div class="pattern-row" id="demo-pola-3"></div>
+            <span class="pola-explain">Ada 2 Persegi lalu 1 <strong>Lingkaran</strong>.</span>
+          </div>
+
+          <div class="pola-card">
+            <h4>Pola 4: Pola Warna</h4>
+            <p>Merah – Biru – Merah – Biru – ...</p>
+            <div class="pattern-row" id="demo-pola-4"></div>
+            <span class="pola-explain">Bentuknya sama, tapi warnanya selang-seling Merah dan <strong>Biru</strong>!</span>
+          </div>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Kembali</button>
+          <button class="btn-primary" onclick="initGames(); showScreen('game-screen')">Ayo Bermain! 🎮</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERMAINAN INTERAKTIF -->
+    <section id="game-screen" class="screen">
+      <div class="card">
+        <h2 class="section-title">Permainan Seru Bangun Datar</h2>
+        <div class="game-tabs">
+          <button class="tab-btn active" onclick="switchGame(1, this)">1. Tebak Nama</button>
+          <button class="tab-btn" onclick="switchGame(2, this)">2. Lengkapi Pola</button>
+          <button class="tab-btn" onclick="switchGame(3, this)">3. Susun Urutan</button>
+          <button class="tab-btn" onclick="switchGame(4, this)">4. Pasangkan Bentuk</button>
+        </div>
+
+        <div id="game-feedback" class="feedback-banner hidden"></div>
+
+        <div id="game-1" class="game-panel active">
+          <p class="game-prompt">Apa nama bangun datar di bawah ini?</p>
+          <div id="g1-shape-display" class="big-shape-box"></div>
+          <div id="g1-options" class="btn-options-grid"></div>
+        </div>
+
+        <div id="game-2" class="game-panel">
+          <p class="game-prompt">Pilih bangun datar yang tepat untuk mengisi kotak tanda tanya (?):</p>
+          <div id="g2-pattern-display" class="pattern-row game-pattern"></div>
+          <div id="g2-options" class="shape-options-row"></div>
+        </div>
+
+        <div id="game-3" class="game-panel">
+          <p class="game-prompt" id="g3-instruction">Ketuk bangun datar di bawah sesuai urutan ini:</p>
+          <div id="g3-target-text" class="target-sequence-box"></div>
+          <div id="g3-slots" class="slots-row"></div>
+          <div id="g3-choices" class="shape-options-row"></div>
+          <button class="btn-small btn-reset" onclick="setupGame3()">🔄 Ulangi Susunan</button>
+        </div>
+
+        <div id="game-4" class="game-panel">
+          <p class="game-prompt">Tarik (atau ketuk) bangun datar ke kotak namanya yang sesuai!</p>
+          <div class="dnd-container">
+            <div id="dnd-draggables" class="dnd-source-row"></div>
+            <div id="dnd-dropzones" class="dnd-target-grid"></div>
+          </div>
+          <button class="btn-small btn-reset" onclick="setupGame4()">🔄 Acak Ulang</button>
+        </div>
+
+        <div class="nav-footer">
+          <button class="btn-secondary" onclick="showScreen('menu-screen')">⬅ Menu Utama</button>
+          <button class="btn-primary" onclick="startQuiz(); showScreen('quiz-screen')">Mulai Latihan Soal ⭐</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LATIHAN SOAL (10 SOAL) -->
+    <section id="quiz-screen" class="screen">
+      <div class="card">
+        <div class="quiz-header">
+          <span id="quiz-progress-text">Soal 1 dari 10</span>
+          <div class="progress-bar-bg">
+            <div id="quiz-progress-fill" class="progress-bar-fill"></div>
+          </div>
+        </div>
+
+        <div id="quiz-question-box">
+          <h3 id="quiz-question-text" class="quiz-question">Pertanyaan muncul di sini</h3>
+          <div id="quiz-visual" class="quiz-visual-area"></div>
+          <div id="quiz-options" class="quiz-options-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 & 7. HALAMAN HASIL & PENILAIAN OTOMATIS -->
+    <section id="result-screen" class="screen">
+      <div class="card result-card">
+        <div class="trophy-icon">🏆</div>
+        <h2 class="section-title">Hasil Belajarmu</h2>
+        <p id="result-student-name" class="result-name">Nama Siswa - Kelas 1A</p>
+
+        <div class="score-circle">
+          <span class="score-label">NILAI AKHIR</span>
+          <span id="result-score" class="score-number">100</span>
+        </div>
+
+        <div id="result-category" class="category-badge">Sangat Baik</div>
+        <p id="result-motivation" class="motivation-text">Luar biasa! Kamu sudah sangat pintar mengenal pola bangun datar!</p>
+
+        <div class="stats-grid">
+          <div class="stat-box stat-correct">
+            <span>Jawaban Benar</span>
+            <strong id="result-correct">10</strong>
+          </div>
+          <div class="stat-box stat-wrong">
+            <span>Jawaban Salah</span>
+            <strong id="result-wrong">0</strong>
+          </div>
+        </div>
+
+        <div id="sync-status" class="sync-box">
+          ⏳ Menyimpan nilai ke catatan guru...
+        </div>
+        <button id="btn-retry-sync" class="btn-small btn-warning hidden" onclick="sendScoreToSheet()">🔄 Kirim Ulang Nilai</button>
+
+        <div class="nav-footer center-buttons">
+          <button class="btn-secondary" onclick="startQuiz(); showScreen('quiz-screen')">🔄 ULANGI SOAL</button>
+          <button class="btn-primary" onclick="showScreen('menu-screen')">🏠 KEMBALI KE MENU</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE SPREADSHEET WEB APP
+    // Ganti URL di bawah ini dengan URL Web App hasil deployment Code.gs Anda!
+    // =========================================================================
+    const GOOGLE_SCRIPT_URL = "TEMPEL_URL_WEB_APP_GOOGLE_APPS_SCRIPT_DI_SINI";
+
+    let studentData = { nama: "", kelas: "1A" };
+    let currentQuizIndex = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+    let lastSubmissionPayload = null;
+    let isSubmittedSuccessfully = false;
+
+    function getShapeSVG(type, color = null, size = 64) {
+      const colors = {
+        lingkaran: color || "#EF5350",
+        persegi: color || "#42A5F5",
+        segitiga: color || "#FFCA28",
+        persegipanjang: color || "#66BB6A"
+      };
+
+      if (type === "lingkaran") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="42" fill="${colors.lingkaran}" stroke="#263238" stroke-width="4"/>
+        </svg>`;
+      }
+      if (type === "persegi") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">
+          <rect x="12" y="12" width="76" height="76" rx="8" fill="${colors.persegi}" stroke="#263238" stroke-width="4"/>
+        </svg>`;
+      }
+      if (type === "segitiga") {
+        return `<svg width="${size}" height="${size}" viewBox="0 0 100 100">
+          <polygon points="50,10 90,88 10,88" fill="${colors.segitiga}" stroke="#263238" stroke-width="4" stroke-linejoin="round"/>
+        </svg>`;
+      }
+      if (type === "persegipanjang") {
+        const w = Math.round(size * 1.45);
+        return `<svg width="${w}" height="${size}" viewBox="0 0 145 100">
+          <rect x="8" y="15" width="129" height="70" rx="8" fill="${colors.persegipanjang}" stroke="#263238" stroke-width="4"/>
+        </svg>`;
+      }
+      return "";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.getElementById("svg-lingkaran").innerHTML = getShapeSVG("lingkaran", null, 85);
+      document.getElementById("svg-persegi").innerHTML = getShapeSVG("persegi", null, 85);
+      document.getElementById("svg-segitiga").innerHTML = getShapeSVG("segitiga", null, 85);
+      document.getElementById("svg-persegipanjang").innerHTML = getShapeSVG("persegipanjang", null, 80);
+
+      renderPatternRow("demo-pola-1", [
+        { type: "lingkaran" }, { type: "persegi" }, { type: "lingkaran" }, { type: "persegi" }, { type: "lingkaran", highlight: true }
+      ]);
+      renderPatternRow("demo-pola-2", [
+        { type: "segitiga" }, { type: "lingkaran" }, { type: "segitiga" }, { type: "lingkaran" }, { type: "segitiga", highlight: true }
+      ]);
+      renderPatternRow("demo-pola-3", [
+        { type: "persegi" }, { type: "persegi" }, { type: "lingkaran" }, { type: "persegi" }, { type: "persegi" }, { type: "lingkaran", highlight: true }
+      ]);
+      renderPatternRow("demo-pola-4", [
+        { type: "lingkaran", color: "#EF5350" },
+        { type: "lingkaran", color: "#42A5F5" },
+        { type: "lingkaran", color: "#EF5350" },
+        { type: "lingkaran", color: "#42A5F5" },
+        { type: "lingkaran", color: "#EF5350", highlight: true }
+      ]);
+    });
+
+    function renderPatternRow(elementId, items) {
+      const container = document.getElementById(elementId);
+      container.innerHTML = items.map(item => {
+        if (item.unknown) return `<div class="question-mark-slot">?</div>`;
+        return `<div style="${item.highlight ? 'border: 3px dashed #FF7043; border-radius: 12px; padding: 4px;' : ''}">
+          ${getShapeSVG(item.type, item.color || null, 54)}
+        </div>`;
+      }).join("");
+    }
+
+    document.getElementById("login-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nameInput = document.getElementById("student-name").value.trim();
+      const classInput = document.getElementById("student-class").value;
+      if (!nameInput) return;
+
+      studentData.nama = nameInput;
+      studentData.kelas = classInput;
+      document.getElementById("display-student-info").textContent = `👦 ${studentData.nama} (${studentData.kelas})`;
+      document.getElementById("top-bar").classList.remove("hidden");
+      showScreen("menu-screen");
+    });
+
+    function showScreen(screenId) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(screenId).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showGameFeedback(isCorrect, customMsg = null) {
+      const fb = document.getElementById("game-feedback");
+      fb.classList.remove("hidden", "feedback-correct", "feedback-wrong");
+      void fb.offsetWidth;
+      if (isCorrect) {
+        fb.classList.add("feedback-correct");
+        fb.textContent = customMsg || "🎉 Hebat! Jawaban kamu benar!";
+      } else {
+        fb.classList.add("feedback-wrong");
+        fb.textContent = customMsg || "💪 Ayo coba lagi! Kamu pasti bisa!";
+      }
+    }
+
+    function hideGameFeedback() {
+      document.getElementById("game-feedback").classList.add("hidden");
+    }
+
+    function switchGame(num, btnElement) {
+      hideGameFeedback();
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btnElement.classList.add("active");
+      document.querySelectorAll(".game-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById(`game-${num}`).classList.add("active");
+    }
+
+    function initGames() {
+      hideGameFeedback();
+      setupGame1();
+      setupGame2();
+      setupGame3();
+      setupGame4();
+    }
+
+    const g1Shapes = [
+      { id: "lingkaran", label: "Lingkaran" },
+      { id: "persegi", label: "Persegi" },
+      { id: "segitiga", label: "Segitiga" },
+      { id: "persegipanjang", label: "Persegi Panjang" }
+    ];
+    let g1Current = null;
+
+    function setupGame1() {
+      g1Current = g1Shapes[Math.floor(Math.random() * g1Shapes.length)];
+      document.getElementById("g1-shape-display").innerHTML = getShapeSVG(g1Current.id, null, 105);
+      document.getElementById("g1-options").innerHTML = g1Shapes.map(s =>
+        `<button class="choice-btn" onclick="checkGame1('${s.id}')">${s.label}</button>`
+      ).join("");
+    }
+
+    function checkGame1(selectedId) {
+      if (selectedId === g1Current.id) {
+        showGameFeedback(true);
+        setTimeout(() => { hideGameFeedback(); setupGame1(); }, 1300);
+      } else {
+        showGameFeedback(false);
+      }
+    }
+
+    const g2Patterns = [
+      { seq: [{ type: "lingkaran" }, { type: "segitiga" }, { type: "lingkaran" }, { unknown: true }], answer: "segitiga" },
+      { seq: [{ type: "persegi" }, { type: "persegi" }, { type: "lingkaran" }, { type: "persegi" }, { type: "persegi" }, { unknown: true }], answer: "lingkaran" },
+      { seq: [{ type: "segitiga" }, { type: "persegipanjang" }, { type: "segitiga" }, { unknown: true }], answer: "persegipanjang" }
+    ];
+    let g2Index = 0;
+
+    function setupGame2() {
+      const current = g2Patterns[g2Index % g2Patterns.length];
+      renderPatternRow("g2-pattern-display", current.seq);
+      const choices = ["lingkaran", "persegi", "segitiga", "persegipanjang"];
+      document.getElementById("g2-options").innerHTML = choices.map(c =>
+        `<button class="shape-btn" onclick="checkGame2('${c}')">${getShapeSVG(c, null, 56)}</button>`
+      ).join("");
+    }
+
+    function checkGame2(choice) {
+      const current = g2Patterns[g2Index % g2Patterns.length];
+      if (choice === current.answer) {
+        showGameFeedback(true);
+        setTimeout(() => { hideGameFeedback(); g2Index++; setupGame2(); }, 1300);
+      } else {
+        showGameFeedback(false);
+      }
+    }
+
+    const g3Tasks = [
+      { text: "Lingkaran ➔ Segitiga ➔ Lingkaran ➔ Segitiga", order: ["lingkaran", "segitiga", "lingkaran", "segitiga"] },
+      { text: "Persegi ➔ Lingkaran ➔ Persegi ➔ Lingkaran", order: ["persegi", "lingkaran", "persegi", "lingkaran"] }
+    ];
+    let g3TaskIdx = 0;
+    let g3UserStep = 0;
+
+    function setupGame3() {
+      hideGameFeedback();
+      const task = g3Tasks[g3TaskIdx % g3Tasks.length];
+      g3UserStep = 0;
+      document.getElementById("g3-target-text").textContent = task.text;
+      document.getElementById("g3-slots").innerHTML = task.order.map((_, idx) =>
+        `<div class="order-slot" id="g3-slot-${idx}">${idx + 1}</div>`
+      ).join("");
+      const choices = ["lingkaran", "persegi", "segitiga", "persegipanjang"];
+      document.getElementById("g3-choices").innerHTML = choices.map(c =>
+        `<button class="shape-btn" onclick="handleGame3Tap('${c}')">${getShapeSVG(c, null, 54)}</button>`
+      ).join("");
+    }
+
+    function handleGame3Tap(shapeType) {
+      const task = g3Tasks[g3TaskIdx % g3Tasks.length];
+      if (g3UserStep >= task.order.length) return;
+      if (shapeType === task.order[g3UserStep]) {
+        const slot = document.getElementById(`g3-slot-${g3UserStep}`);
+        slot.innerHTML = getShapeSVG(shapeType, null, 52);
+        slot.style.borderColor = "#4CAF50";
+        g3UserStep++;
+        if (g3UserStep === task.order.length) {
+          showGameFeedback(true, "🎉 Hebat! Jawaban kamu benar! Urutannya tepat!");
+          setTimeout(() => { g3TaskIdx++; setupGame3(); }, 1600);
+        }
+      } else {
+        showGameFeedback(false);
+      }
+    }
+
+    let selectedDndShape = null;
+    let matchedDndCount = 0;
+
+    function setupGame4() {
+      hideGameFeedback();
+      selectedDndShape = null;
+      matchedDndCount = 0;
+      const items = [
+        { id: "segitiga", name: "Segitiga" },
+        { id: "lingkaran", name: "Lingkaran" },
+        { id: "persegipanjang", name: "Persegi Panjang" },
+        { id: "persegi", name: "Persegi" }
+      ];
+      const targets = [
+        { id: "lingkaran", name: "Lingkaran" },
+        { id: "persegi", name: "Persegi" },
+        { id: "segitiga", name: "Segitiga" },
+        { id: "persegipanjang", name: "Persegi Panjang" }
+      ];
+      document.getElementById("dnd-draggables").innerHTML = items.map(item => `
+        <div class="dnd-item" id="drag-${item.id}" draggable="true"
+             ondragstart="onDragStart(event, '${item.id}')"
+             onclick="onSelectShapeTap('${item.id}')">
+          ${getShapeSVG(item.id, null, 56)}
+        </div>
+      `).join("");
+      document.getElementById("dnd-dropzones").innerHTML = targets.map(t => `
+        <div class="drop-zone" id="drop-${t.id}"
+             ondragover="event.preventDefault()"
+             ondrop="onDropShape(event, '${t.id}')"
+             onclick="onTapDropZone('${t.id}')">
+          <span>${t.name}</span>
+        </div>
+      `).join("");
+    }
+
+    function onDragStart(e, shapeId) {
+      e.dataTransfer.setData("text/plain", shapeId);
+      selectedDndShape = shapeId;
+    }
+
+    function onSelectShapeTap(shapeId) {
+      document.querySelectorAll(".dnd-item").forEach(el => el.classList.remove("selected"));
+      const el = document.getElementById(`drag-${shapeId}`);
+      if (!el.classList.contains("matched")) {
+        el.classList.add("selected");
+        selectedDndShape = shapeId;
+      }
+    }
+
+    function onDropShape(e, targetId) {
+      e.preventDefault();
+      const shapeId = e.dataTransfer.getData("text/plain") || selectedDndShape;
+      validateMatch(shapeId, targetId);
+    }
+
+    function onTapDropZone(targetId) {
+      if (!selectedDndShape) return;
+      validateMatch(selectedDndShape, targetId);
+    }
+
+    function validateMatch(shapeId, targetId) {
+      const dropZone = document.getElementById(`drop-${targetId}`);
+      if (dropZone.classList.contains("done")) return;
+      if (shapeId === targetId) {
+        dropZone.classList.add("done");
+        dropZone.innerHTML = `${getShapeSVG(shapeId, null, 52)}<strong>${dropZone.textContent} ✅</strong>`;
+        const dragEl = document.getElementById(`drag-${shapeId}`);
+        dragEl.classList.remove("selected");
+        dragEl.classList.add("matched");
+        selectedDndShape = null;
+        matchedDndCount++;
+        showGameFeedback(true);
+        if (matchedDndCount === 4) {
+          showGameFeedback(true, "🎉 Hebat! Semua bentuk berhasil dipasangkan!");
+        }
+      } else {
+        showGameFeedback(false);
+      }
+    }
+
+    const quizQuestions = [
+      { q: "1. Bangun datar di bawah ini bernama ...", visual: () => getShapeSVG("lingkaran", "#EF5350", 85), options: ["Lingkaran", "Segitiga", "Persegi"], answer: 0 },
+      { q: "2. Bangun datar yang memiliki 3 sisi dan 3 sudut adalah ...", visual: () => getShapeSVG("segitiga", "#FFCA28", 85), options: ["Persegi", "Segitiga", "Lingkaran"], answer: 1 },
+      { q: "3. Benda di rumah yang berbentuk persegi panjang adalah ...", visual: () => getShapeSVG("persegipanjang", "#66BB6A", 80), options: ["Roda sepeda", "Pintu rumah", "Potongan pizza"], answer: 1 },
+      { q: "4. Bangun datar kotak yang keempat sisinya sama panjang disebut ...", visual: () => getShapeSVG("persegi", "#42A5F5", 85), options: ["Persegi", "Lingkaran", "Segitiga"], answer: 0 },
+      { q: "5. Perhatikan pola ini! Bentuk berikutnya setelah Persegi adalah ...", visual: () => getShapeSVG("lingkaran", null, 55) + getShapeSVG("persegi", null, 55) + getShapeSVG("lingkaran", null, 55) + getShapeSVG("persegi", null, 55) + `<div class="question-mark-slot">?</div>`, options: ["Lingkaran", "Segitiga", "Persegi Panjang"], answer: 0 },
+      { q: "6. Lanjutkan pola berikut: Segitiga – Lingkaran – Segitiga – ...", visual: () => getShapeSVG("segitiga", null, 55) + getShapeSVG("lingkaran", null, 55) + getShapeSVG("segitiga", null, 55) + `<div class="question-mark-slot">?</div>`, options: ["Persegi", "Segitiga", "Lingkaran"], answer: 2 },
+      { q: "7. Bentuk apa yang hilang di tengah pola ini?", visual: () => getShapeSVG("persegi", null, 55) + `<div class="question-mark-slot">?</div>` + getShapeSVG("persegi", null, 55) + getShapeSVG("segitiga", null, 55), options: ["Segitiga", "Lingkaran", "Persegi"], answer: 0 },
+      { q: "8. Perhatikan pola dua-satu: Persegi – Persegi – Lingkaran – Persegi – Persegi – ...", visual: () => getShapeSVG("persegi", null, 48) + getShapeSVG("persegi", null, 48) + getShapeSVG("lingkaran", null, 48) + getShapeSVG("persegi", null, 48) + getShapeSVG("persegi", null, 48) + `<div class="question-mark-slot">?</div>`, options: ["Persegi", "Lingkaran", "Segitiga"], answer: 1 },
+      { q: "9. Lihat pola warna berikut! Warna lingkaran selanjutnya adalah ...", visual: () => getShapeSVG("lingkaran", "#EF5350", 55) + getShapeSVG("lingkaran", "#42A5F5", 55) + getShapeSVG("lingkaran", "#EF5350", 55) + `<div class="question-mark-slot">?</div>`, options: ["Merah", "Biru", "Kuning"], answer: 1 },
+      { q: "10. Urutan bangun datar yang benar untuk pola (Lingkaran – Segitiga) adalah ...", visual: () => getShapeSVG("lingkaran", null, 55) + getShapeSVG("segitiga", null, 55), options: ["Lingkaran – Segitiga – Lingkaran – Segitiga", "Lingkaran – Lingkaran – Segitiga – Persegi", "Segitiga – Persegi – Lingkaran – Persegi"], answer: 0 }
+    ];
+
+    function startQuiz() {
+      currentQuizIndex = 0;
+      correctCount = 0;
+      wrongCount = 0;
+      isSubmittedSuccessfully = false;
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const qObj = quizQuestions[currentQuizIndex];
+      document.getElementById("quiz-progress-text").textContent = `Soal ${currentQuizIndex + 1} dari ${quizQuestions.length}`;
+      document.getElementById("quiz-progress-fill").style.width = `${((currentQuizIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById("quiz-question-text").textContent = qObj.q;
+      document.getElementById("quiz-visual").innerHTML = qObj.visual();
+
+      const letters = ["A", "B", "C"];
+      document.getElementById("quiz-options").innerHTML = qObj.options.map((optText, idx) => `
+        <button class="quiz-opt-btn" onclick="submitQuizAnswer(${idx})">
+          <strong>${letters[idx]}.</strong> <span>${optText}</span>
+        </button>
+      `).join("");
+    }
+
+    function submitQuizAnswer(selectedIndex) {
+      const qObj = quizQuestions[currentQuizIndex];
+      if (selectedIndex === qObj.answer) correctCount++;
+      else wrongCount++;
+
+      currentQuizIndex++;
+      if (currentQuizIndex < quizQuestions.length) renderQuizQuestion();
+      else finishQuiz();
+    }
+
+    function finishQuiz() {
+      const finalScore = correctCount * 10;
+      let category = "";
+      let motivation = "";
+
+      if (finalScore >= 90) {
+        category = "Sangat Baik";
+        motivation = "Luar biasa! Kamu sudah sangat pintar mengenal bentuk dan pola bangun datar!";
+      } else if (finalScore >= 80) {
+        category = "Baik";
+        motivation = "Bagus sekali! Kamu sudah paham pola bangun datar. Terus berlatih ya!";
+      } else if (finalScore >= 70) {
+        category = "Cukup";
+        motivation = "Cukup bagus! Ayo coba mainkan lagi permainannya supaya nilaimu makin tinggi!";
+      } else {
+        category = "Perlu Berlatih Lagi";
+        motivation = "Tetap semangat! Ayo baca kembali materi bangun datar dan coba lagi ya, kamu pasti bisa!";
+      }
+
+      document.getElementById("result-student-name").textContent = `${studentData.nama} — Kelas ${studentData.kelas}`;
+      document.getElementById("result-score").textContent = finalScore;
+      document.getElementById("result-category").textContent = category;
+      document.getElementById("result-motivation").textContent = motivation;
+      document.getElementById("result-correct").textContent = correctCount;
+      document.getElementById("result-wrong").textContent = wrongCount;
+
+      lastSubmissionPayload = {
+        submissionId: `${Date.now()}-${Math.random().toString(36).substring(2, 8)}`,
+        nama: studentData.nama,
+        kelas: studentData.kelas,
+        benar: correctCount,
+        salah: wrongCount,
+        nilai: finalScore,
+        kategori: category
+      };
+
+      showScreen("result-screen");
+      sendScoreToSheet();
+    }
+
+    async function sendScoreToSheet() {
+      const statusEl = document.getElementById("sync-status");
+      const retryBtn = document.getElementById("btn-retry-sync");
+
+      if (isSubmittedSuccessfully) {
+        statusEl.textContent = "✅ Nilai sudah tersimpan di catatan guru.";
+        retryBtn.classList.add("hidden");
+        return;
+      }
+
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL.includes("TEMPEL_URL")) {
+        statusEl.style.background = "#FFF3E0";
+        statusEl.style.color = "#E65100";
+        statusEl.textContent = "⚠️ URL Google Spreadsheet belum dipasang oleh guru.";
+        return;
+      }
+
+      statusEl.style.background = "#E3F2FD";
+      statusEl.style.color = "#0D47A1";
+      statusEl.textContent = "⏳ Sedang mengirim nilai ke catatan guru...";
+      retryBtn.classList.add("hidden");
+
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(lastSubmissionPayload)
+        });
+
+        isSubmittedSuccessfully = true;
+        statusEl.style.background = "#E8F5E9";
+        statusEl.style.color = "#1B5E20";
+        statusEl.textContent = "✅ Berhasil! Nilaimu sudah masuk ke Google Spreadsheet guru.";
+      } catch (error) {
+        statusEl.style.background = "#FFEBEE";
+        statusEl.style.color = "#B71C1C";
+        statusEl.textContent = "❌ Koneksi internet terputus. Nilai belum terkirim.";
+        retryBtn.classList.remove("hidden");
+      }
+    }
+  </script>
+</body>
+</html>
